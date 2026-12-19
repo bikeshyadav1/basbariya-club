@@ -324,3 +324,66 @@ body { font-family:Inter,"Hind Siliguri",sans-serif; }
 .president-photo{min-height:390px!important;padding:10px!important}.president-photo img{width:100%;height:100%;min-height:370px;max-height:560px;object-fit:cover;object-position:center center;border-radius:12px}
 @media(max-width:700px){.president-photo{min-height:0!important}.president-photo img{height:auto;min-height:0;max-height:none;aspect-ratio:4/5;object-fit:cover;object-position:center center}}
 @media(prefers-reduced-motion:reduce){.stat-card,.action-cards>a,.panel,.quick-card,.contact-info,.contact-detail,.legal-content section,.member-card,.activity-card,.event-card,.gallery-item,.president-card{animation:none;transition:none}}
+
+
+/* ABOUT PAGE LOGO — preserve the complete artwork without cropping */
+.about-logo-panel {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 1498 / 1050;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--about-border);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(16,54,28,.10);
+  transition: transform .45s ease, box-shadow .45s ease;
+}
+.about-logo-panel::before,
+.about-logo-panel::after {
+  z-index: 0;
+  pointer-events: none;
+}
+.about-logo-panel img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  border-radius: inherit;
+  filter: none;
+  animation: aboutLogoReveal .85s cubic-bezier(.2,.8,.2,1) both;
+  transition: transform .65s cubic-bezier(.2,.8,.2,1), filter .45s ease;
+}
+.about-logo-panel:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 42px rgba(16,54,28,.17);
+}
+.about-logo-panel:hover img {
+  transform: scale(1.025);
+  filter: saturate(1.06);
+}
+@keyframes aboutLogoReveal {
+  from { opacity: 0; transform: scale(.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media(max-width:900px) {
+  .about-intro { grid-template-columns: 1fr; gap: 30px; }
+  .about-logo-panel { width: min(100%, 680px); margin-inline: auto; }
+}
+@media(max-width:620px) {
+  .about-logo-panel { border-radius: 17px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .about-logo-panel,
+  .about-logo-panel img { animation: none!important; transition: none!important; }
+}
